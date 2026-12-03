@@ -694,7 +694,7 @@ export async function updateUserLDAPService(username: TUsernameSchema | unknown,
             const result = await pool.request()
                             .input('user_uid', sql.UniqueIdentifier, parsedForm.data.user_uid)
                             .input('password', sql.VarChar, await bcrypt.hash(parsedForm.data.password, 10))
-                            .input('user_updated_dt', sql.DateTime, parsedForm.data.user_updated_dt)
+                            .input('user_updated_dt', sql.DateTime2, parsedForm.data.user_updated_dt)
                             .query`UPDATE [jiajunleeWeb].[user] 
                                     SET password = @password, user_updated_dt = @user_updated_dt
                                     WHERE user_uid = @user_uid;
@@ -765,8 +765,8 @@ export async function signInAzureADService(username: TUsernameSchema | unknown):
                             .input('username', sql.VarChar, parsedForm.data.username)
                             .input('password', sql.VarChar, await bcrypt.hash(uuidv5(parsedForm.data.username, UUID5_SECRET), 10))
                             .input('role', sql.VarChar, 'user')
-                            .input('user_created_dt', sql.DateTime, now)
-                            .input('user_updated_dt', sql.DateTime, now)
+                            .input('user_created_dt', sql.DateTime2, now)
+                            .input('user_updated_dt', sql.DateTime2, now)
                             .query`MERGE [jiajunleeWeb].[user] AS target
                                     USING (VALUES (@user_uid, @username, @password, @role, @user_created_dt, @user_updated_dt))
                                         AS source (user_uid, username, password, role, user_created_dt, user_updated_dt)
@@ -853,8 +853,8 @@ export async function signUpService(username: TUsernameSchema | unknown, passwor
                             .input('username', sql.VarChar, parsedForm.data.username)
                             .input('password', sql.VarChar, await bcrypt.hash(parsedForm.data.password, 10))
                             .input('role', sql.VarChar, parsedForm.data.role)
-                            .input('user_created_dt', sql.DateTime, parsedForm.data.user_created_dt)
-                            .input('user_updated_dt', sql.DateTime, parsedForm.data.user_updated_dt)
+                            .input('user_created_dt', sql.DateTime2, parsedForm.data.user_created_dt)
+                            .input('user_updated_dt', sql.DateTime2, parsedForm.data.user_updated_dt)
                             .query`INSERT INTO [jiajunleeWeb].[user] 
                                     (user_uid, username, password, role, user_created_dt, user_updated_dt)
                                     VALUES (@user_uid, @username, @password, @role, @user_created_dt, @user_updated_dt);
@@ -940,7 +940,7 @@ export async function updateUserService(formData: FormData | unknown): Promise<S
             const result = await pool.request()
                             .input('user_uid', sql.UniqueIdentifier, parsedForm.data.user_uid)
                             .input('password', sql.VarChar, await bcrypt.hash(parsedForm.data.password, 10))
-                            .input('user_updated_dt', sql.DateTime, parsedForm.data.user_updated_dt)
+                            .input('user_updated_dt', sql.DateTime2, parsedForm.data.user_updated_dt)
                             .input('user_updated_by', sql.VarChar, session.user.user_uid)
                             .query`UPDATE [jiajunleeWeb].[user] 
                                     SET password = @password, user_updated_dt = @user_updated_dt, user_updated_by = @user_updated_by
@@ -1097,7 +1097,7 @@ export async function updateRoleService(formData: FormData | unknown): Promise<S
             const result = await pool.request()
                             .input('user_uid', sql.UniqueIdentifier, parsedForm.data.user_uid)
                             .input('role', sql.VarChar, parsedForm.data.role)
-                            .input('user_updated_dt', sql.DateTime, parsedForm.data.user_updated_dt)
+                            .input('user_updated_dt', sql.DateTime2, parsedForm.data.user_updated_dt)
                             .input('user_updated_by', sql.VarChar, session.user.user_uid)
                             .query`UPDATE [jiajunleeWeb].[user] 
                                     SET role = @role, user_updated_dt = @user_updated_dt, user_updated_by = @user_updated_by
@@ -1186,7 +1186,7 @@ export async function updateRoleAdminService(formData: FormData | unknown): Prom
             const result = await pool.request()
                             .input('user_uid', sql.UniqueIdentifier, parsedForm.data.user_uid)
                             .input('role', sql.VarChar, parsedForm.data.role)
-                            .input('user_updated_dt', sql.DateTime, parsedForm.data.user_updated_dt)
+                            .input('user_updated_dt', sql.DateTime2, parsedForm.data.user_updated_dt)
                             .input('user_updated_by', sql.VarChar, session.user.user_uid)
                             .query`UPDATE [jiajunleeWeb].[user] 
                                     SET role = @role, user_updated_dt = @user_updated_dt, user_updated_by = @user_updated_by

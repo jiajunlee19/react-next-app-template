@@ -12,8 +12,8 @@ CREATE TABLE "jiajunleeWeb"."user" (
     username VARCHAR(100) NOT NULL,
     password VARCHAR(100) NOT NULL,
     role VARCHAR(50) NOT NULL,
-    user_created_dt TIMESTAMP NOT NULL,
-    user_updated_dt TIMESTAMP NOT NULL,
+    user_created_dt TIMESTAMPTZ NOT NULL,
+    user_updated_dt TIMESTAMPTZ NOT NULL,
     user_updated_by UUID NULL,
 
     CONSTRAINT pk_user_uid PRIMARY KEY (user_uid),
@@ -30,8 +30,8 @@ CREATE TABLE "jiajunleeWeb"."widget" (
     widget_tabs JSONB,
     widget_owners TEXT,
     widget_viewers TEXT,
-    widget_created_dt TIMESTAMP NOT NULL,
-    widget_updated_dt TIMESTAMP NOT NULL,
+    widget_created_dt TIMESTAMPTZ NOT NULL,
+    widget_updated_dt TIMESTAMPTZ NOT NULL,
     widget_updated_by UUID NOT NULL,
 
     CONSTRAINT pk_widget_uid PRIMARY KEY (widget_uid),
@@ -47,7 +47,7 @@ CREATE TABLE "jiajunleeWeb"."analytics" (
     event_name VARCHAR(100) NOT NULL,
     duration_ms INTEGER NOT NULL DEFAULT 0,
     path VARCHAR(1000) NOT NULL,
-    event_created_dt TIMESTAMP NOT NULL,
+    event_created_dt TIMESTAMPTZ NOT NULL,
     event_created_by UUID NULL,
 
     CONSTRAINT pk_event_uid PRIMARY KEY (event_uid),
@@ -60,8 +60,8 @@ CREATE TABLE "jiajunleeWeb"."analytics" (
 CREATE TABLE "jiajunleeWeb"."example" (
     example_uid UUID NOT NULL,
     example VARCHAR(100) NOT NULL,
-    example_created_dt TIMESTAMP NOT NULL,
-    example_updated_dt TIMESTAMP NOT NULL,
+    example_created_dt TIMESTAMPTZ NOT NULL,
+    example_updated_dt TIMESTAMPTZ NOT NULL,
     example_updated_by UUID NOT NULL,
 
     CONSTRAINT pk_example_uid PRIMARY KEY (example_uid),

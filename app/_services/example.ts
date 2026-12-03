@@ -815,8 +815,8 @@ export async function createExampleService(formData: FormData | unknown): Promis
             const result = await pool.request()
                             .input('example_uid', sql.UniqueIdentifier, parsedForm.data.example_uid)
                             .input('example', sql.VarChar, parsedForm.data.example)
-                            .input('example_created_dt', sql.DateTime, parsedForm.data.example_created_dt)
-                            .input('example_updated_dt', sql.DateTime, parsedForm.data.example_updated_dt)
+                            .input('example_created_dt', sql.DateTime2, parsedForm.data.example_created_dt)
+                            .input('example_updated_dt', sql.DateTime2, parsedForm.data.example_updated_dt)
                             .input('example_updated_by', sql.VarChar, parsedForm.data.example_updated_by)
                             .query`INSERT INTO [jiajunleeWeb].[example] 
                                     (example_uid, example, example_created_dt, example_updated_dt, example_updated_by)
@@ -914,7 +914,7 @@ export async function updateExampleService(formData: FormData | unknown): Promis
             const pool = await getMssqlPool();
             const result = await pool.request()
                             .input('example_uid', sql.UniqueIdentifier, parsedForm.data.example_uid)
-                            .input('example_updated_dt', sql.DateTime, parsedForm.data.example_updated_dt)
+                            .input('example_updated_dt', sql.DateTime2, parsedForm.data.example_updated_dt)
                             .input('example_updated_by', sql.VarChar, parsedForm.data.example_updated_by)
                             .query`UPDATE [jiajunleeWeb].[example] 
                                     SET example_updated_dt = @example_updated_dt, example_updated_by = @example_updated_by
