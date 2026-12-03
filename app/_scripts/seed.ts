@@ -70,8 +70,8 @@ async function seedUser() {
                 .input('username', sql.VarChar, d.username)
                 .input('password', sql.VarChar, await bcrypt.hash(d.password, 10))
                 .input('role', sql.VarChar, d.role)
-                .input('user_created_dt', sql.DateTime, d.user_created_dt)
-                .input('user_updated_dt', sql.DateTime, d.user_updated_dt)
+                .input('user_created_dt', sql.DateTime2, d.user_created_dt)
+                .input('user_updated_dt', sql.DateTime2, d.user_updated_dt)
                 .query`INSERT INTO [jiajunleeWeb].[user] 
                         (user_uid, username, password, role, user_created_dt, user_updated_dt)
                         VALUES (@user_uid, @username, @password, @role, @user_created_dt, @user_updated_dt);

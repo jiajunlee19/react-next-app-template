@@ -682,8 +682,8 @@ export async function createWidgetService(formData: FormData | unknown): Promise
                             .input('widget_tabs', sql.VarChar, parsedForm.data.widget_tabs)
                             .input('widget_owners', sql.VarChar, parsedForm.data.widget_owners)
                             .input('widget_viewers', sql.VarChar, parsedForm.data.widget_viewers)
-                            .input('widget_created_dt', sql.DateTime, parsedForm.data.widget_created_dt)
-                            .input('widget_updated_dt', sql.DateTime, parsedForm.data.widget_updated_dt)
+                            .input('widget_created_dt', sql.DateTime2, parsedForm.data.widget_created_dt)
+                            .input('widget_updated_dt', sql.DateTime2, parsedForm.data.widget_updated_dt)
                             .input('widget_updated_by', sql.VarChar, parsedForm.data.widget_updated_by)
                             .query`INSERT INTO [jiajunleeWeb].[widget] 
                                     (
@@ -844,7 +844,7 @@ export async function updateWidgetService(formData: FormData | unknown): Promise
                             .input('widget_tabs', sql.VarChar, parsedForm.data.widget_tabs)
                             .input('widget_owners', sql.VarChar, parsedForm.data.widget_owners)
                             .input('widget_viewers', sql.VarChar, parsedForm.data.widget_viewers)
-                            .input('widget_updated_dt', sql.DateTime, parsedForm.data.widget_updated_dt)
+                            .input('widget_updated_dt', sql.DateTime2, parsedForm.data.widget_updated_dt)
                             .input('widget_updated_by', sql.VarChar, parsedForm.data.widget_updated_by)
                             .query`UPDATE [jiajunleeWeb].[widget] 
                                     SET 

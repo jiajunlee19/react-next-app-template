@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
                 .input('event_name', sql.VarChar, parsedBody.data.event_name)
                 .input('duration_ms', sql.Int, parsedBody.data.duration_ms)
                 .input('path', sql.VarChar, parsedBody.data.path)
-                .input('event_created_dt', sql.DateTime, parsedBody.data.event_created_dt)
+                .input('event_created_dt', sql.DateTime2, parsedBody.data.event_created_dt)
                 .input('event_created_by', sql.UniqueIdentifier, parsedBody.data.event_created_by)
                 .query`INSERT INTO [jiajunleeWeb].[analytics] (event_uid, tab_uid, event_name, duration_ms, path, event_created_dt, event_created_by)
                         VALUES (@event_uid, @tab_uid, @event_name, @duration_ms, @path, @event_created_dt, @event_created_by)`
